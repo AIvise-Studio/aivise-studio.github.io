@@ -1,0 +1,1 @@
+﻿Modified 2026-12-29. AR PL UKai CN subset for 海晏堂. Three characters plus space, original outlines without hinting, WOFF2 conversion. Freely available under the ARPHIC PUBLIC LICENSE. See ARPHICPL.TXT.
