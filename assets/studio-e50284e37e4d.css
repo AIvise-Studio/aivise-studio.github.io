@@ -30,7 +30,8 @@ font-display: swap;
 }
 @font-face {
 font-family: "Film fallback";
-src: local("Arial Bold"), local("Liberation Sans Bold"), local("Roboto Bold"), local("Helvetica Neue Bold");
+src: local("Arial Bold"), local("Liberation Sans Bold"), local("Roboto Bold"), local("Helvetica Neue Bold"),
+local("Arial"), local("Liberation Sans");
 size-adjust: 65.5%;
 ascent-override: 150.53%;
 descent-override: 32.67%;
@@ -503,24 +504,6 @@ text-underline-offset:.25em;
 }
 .inbox > span {min-inline-size:0}
 .inbox .arrow {color:var(--key);width:1em;margin-inline-end:.4em}
-.first-note { max-width:29em; margin-inline:auto }
-.inbox + .first-note .action {
-margin-block-start:.72em;
-color:var(--muted);
-font-size:clamp(1rem,.77rem + .48vw,1.3rem);
-}
-.first-note p { margin-top:1.125rem; font-size:.94em }
-@media (min-width:48em) and (aspect-ratio > 1/1) {
-.first-note[open] {position:relative; isolation:isolate; max-width:44em}
-.first-note[open]::before {
-content:"";
-position:absolute;
-inset:22% 0 -3.2em;
-z-index:-1;
-pointer-events:none;
-background:radial-gradient(ellipse,#040409b3 25%,#04040985 50%,transparent 75%);
-}
-}
 @media (max-width:47.999em), (max-aspect-ratio:1/1) {
 .closing { align-content:start; padding-top:var(--mast) }
 .closing picture {
@@ -533,9 +516,6 @@ height:min(83vw,36svh,41rem);
 .closing-copy h1 { font-size:clamp(2.25rem,1rem + 7.65vw,5rem); letter-spacing:-.058em }
 .closing-copy p { max-width:31em; margin:clamp(1rem,3svh,2rem) 0 0 }
 .closing-copy .inbox { margin-block-start:1.15rem }
-.inbox + .first-note .action { margin-block-start:.45rem }
-.first-note { max-width:100% }
-.first-note p { margin-top:.75rem }
 }
 @media (max-width: 24em) and (max-height: 41em) {
 .closing picture { height:25svh }
@@ -548,7 +528,6 @@ height:min(83vw,36svh,41rem);
 .closing-copy h1 { font-size:clamp(2.1rem,5.25vw,3.8rem) }
 .closing-copy p { margin-block-start:1.13rem }
 .closing-copy .inbox { margin-block-start:.85rem }
-.inbox + .first-note .action { margin-block-start:.2rem }
 }
 .sea, .ridge { text-shadow: 0 1px 5px #0002 }
 .sea {
@@ -735,7 +714,6 @@ body { container: canvas / inline-size }
 .closing picture::after { background: linear-gradient(black,transparent 11%,transparent 80%,black) }
 .closing img { height:100%; transform:none; object-fit:contain }
 .closing-copy { padding-top: 1.65rem; text-align:center }
-.closing-copy h1, .closing-copy p, .first-note { max-width: 100% }
 }
 }
 @container canvas (max-width: 23.249rem) {
@@ -1193,4 +1171,258 @@ a:focus-visible,summary:focus-visible,h1:focus-visible {outline:3px solid Highli
 nav [aria-current] {text-decoration:underline double;text-underline-offset:.27em}
 .ident picture, .apps picture {mix-blend-mode:normal}
 .entrance {border:1px solid CanvasText}
+}
+footer nav .arrow {width:.92em; margin-inline-start:.34em; color:var(--key)}
+@container canvas (max-width:37rem) {
+.masthead {flex-flow:row wrap;align-items:center;justify-content:space-between;gap:.12rem .75rem}
+.masthead .brand {min-width:2.75rem;min-height:2.75rem;justify-content:center}
+.masthead .brand-name {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.masthead .brand img {width:2.65rem}
+.masthead nav {width:auto}
+.masthead nav ul {gap:.125rem clamp(.8rem,4cqw,1.35rem)}
+.masthead nav a {letter-spacing:-.025em}
+footer .footer-inner {align-items:start;flex-flow:column;justify-content:center;row-gap:.44rem}
+footer nav {width:100%}
+footer nav ul {justify-content:start;gap:.3rem 1.25rem}
+}
+@media(min-width:19.9em) and (max-width:23.249em) {
+:root {--mast:4.875rem}
+}
+@container canvas (max-width:22rem) {
+.masthead nav ul {gap:.125rem .55rem}
+.masthead .brand img {width:2.3rem}
+footer nav ul {gap:.22rem 1rem}
+}
+.closing-copy p.founder {font-size:var(--caption);margin-block-start:1.55rem;font-weight:520;color:var(--muted)}
+.founder span {color:var(--rose);margin-inline:.2em}
+.contact-links {display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem 1.7em;margin-top:.85rem}
+.contact-links .action {margin:0;font-size:clamp(1rem,.72rem + .59vw,1.46rem);gap:.45em}
+.contact-links .arrow {width:1em}
+@media(max-width:47.999em),(max-aspect-ratio:1/1) {
+.contact-links {justify-content:start;column-gap:1.4rem}
+.closing-copy p.founder {margin-block-start:1rem}
+.closing-copy .contact-links {margin-top:.55rem}
+}
+.journey .studio-intro {padding-block:clamp(1.65rem,3vw,4rem) clamp(3rem,5.25vw,6.6rem)}
+.journey .studio-intro h1 {font-size:clamp(3.3rem,8.48vw,10rem);line-height:1.02;letter-spacing:-.062em}
+.journey .body-copy p:first-child {color:var(--paper);font-weight:560}
+.journey .body-copy p+p {margin-block-start:.46em;font-size:var(--base);line-height:1.4}
+.timeline {padding:0;list-style:none}
+.milestone {
+display:grid;grid-template-columns:minmax(0,56fr) minmax(0,36fr);column-gap:8%;align-items:center;
+border-top:1px solid var(--rule);padding-block:clamp(2rem,4.4vw,5.25rem);
+}
+.timeline li:last-child {border-bottom:1px solid var(--rule)}
+.milestone picture {grid-area:1/1}
+.milestone-text {grid-area:1/2}
+.milestone h2 {margin-top:.45em;font-size:clamp(2.15rem,4.05vw,4.97rem);line-height:1;letter-spacing:-.052em}
+.milestone time {display:flex;align-items:center;color:#adecff;font-size:var(--caption);font-weight:570;gap:.8em}
+.milestone time::before {content:"";height:2px;width:2.45em;background:var(--metal)}
+.milestone p {margin-top:1.12em;color:var(--muted);max-width:46ch;text-wrap:pretty}
+.milestone .action {margin-top:1.3em}
+.milestone img {aspect-ratio:1.68;object-fit:cover}
+.studio .shell .arrow {margin-inline-start:.6em;color:var(--key)}
+.studio .craft {margin-top:clamp(3rem,5vw,7rem)}
+.studio .craft .action {margin-top:1.8rem}
+@container canvas (max-width:47.999rem) {
+.journey .studio-intro {gap:1.4rem;padding-bottom:2.4rem}
+.journey .studio-intro h1 {font-size:clamp(2.7rem,13.4cqw,6rem)}
+.milestone {grid-template-columns:minmax(0,1fr);gap:1.85rem}
+.milestone-text {grid-area:2/1}
+.milestone h2 {font-size:clamp(2rem,8.8cqw,3.8rem)}
+.milestone p {margin-top:.9em}
+.milestone .action {margin-top:.92em}
+}
+.film-intro .body-copy p+p {margin-top:1.5em}
+.film-intro .action {margin-top:1.75rem}
+.program li:first-child .number {color:var(--key)}
+.program li {grid-template-columns:3em minmax(0,1fr) auto;min-height:clamp(4.5rem,5.92vw,7.3rem)}
+@container canvas (max-width:23rem) {
+.program li {grid-template-columns:minmax(0,1fr) auto;gap:.27em .6em;padding-block:1.1em}
+.program .number {grid-column:1/-1}
+.program time {grid-column:2}
+}
+.models .work-heading {margin-bottom:clamp(1.15rem,1.9vw,2.4rem)}
+.collection-bar {
+display:flex;align-items:center;justify-content:space-between;gap:.3rem 1rem;flex-wrap:wrap;
+padding-block:clamp(.65rem,1vw,1rem);border-top:1px solid var(--rule);
+}
+.collection-bar p {color:var(--muted);font-size:var(--caption);font-variant-numeric:tabular-nums}
+.collection-bar .pagination {padding:0}
+.collection-bar .pagination ul {gap:.12rem .45rem}
+.collection-bar .pagination a {font-size:clamp(.97rem,.79rem + .36vw,1.26rem)}
+.studies {
+display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;
+gap:clamp(3.8rem,6.15vw,7.5rem) clamp(1.8rem,3.2vw,4.4rem);
+}
+.spread {min-inline-size:0}
+.spread.hero {grid-column:1/-1}
+.study-link {display:block}
+.triptych {
+--seam:clamp(4px,.45vw,8px);
+display:grid;aspect-ratio:1.23;gap:var(--seam);width:100%;
+grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,61fr) minmax(0,39fr);
+}
+.triptych picture {min-height:0;overflow:hidden;background:#050508}
+.triptych picture:first-child {grid-column:1/-1}
+.triptych img {width:100%;height:100%;object-fit:cover}
+.art-saturn-and-its-rings .triptych picture:first-child img {object-fit:contain;background:#000}
+.art-tyrannosaurus-rex .triptych picture:first-child img {object-position:8% center}
+.art-rms-titanic .triptych picture:nth-child(2) img {object-position:50% 30%}
+.art-socotra-dragon-blood-tree .triptych picture:first-child img {object-position:70% 50%}
+.art-beating-human-heart .triptych picture:nth-child(2) img {object-position:50% 55%}
+:is(.art-qing-imperial-dragon-robe,.art-golden-mask-of-tutankhamun,.art-beating-human-heart) .triptych {
+grid-template-columns:minmax(0,58fr) minmax(0,42fr);grid-template-rows:repeat(2,minmax(0,1fr))
+}
+:is(.art-qing-imperial-dragon-robe,.art-golden-mask-of-tutankhamun,.art-beating-human-heart) .triptych picture:first-child {
+grid-area:1/1/3/2
+}
+.art-qing-imperial-dragon-robe .triptych picture:first-child img {object-fit:contain;background:#040405}
+.art-antikythera-mechanism .triptych picture:nth-child(2) img {object-fit:contain;background:#000}
+.study-caption {margin-top:clamp(1.18rem,1.75vw,2.15rem)}
+.study-caption h2 {
+display:flex;align-items:center;justify-content:space-between;gap:.75em;
+font-size:clamp(1.8rem,2.78vw,3.55rem);line-height:1.04;font-weight:610;letter-spacing:-.046em;
+}
+.study-caption .arrow {font-size:.64em;color:var(--key);margin-inline-end:.18em}
+.study-caption p {color:var(--muted);font-size:clamp(1rem,.74rem + .63vw,1.52rem);margin-top:.64em;text-wrap:pretty}
+.study-caption strong, .model-scale strong {color:var(--paper);font-weight:600;white-space:normal;font-variant-numeric:lining-nums}
+@container canvas (min-width:48rem) {
+.hero .triptych {
+aspect-ratio:2.84;grid-template-columns:minmax(0,66fr) minmax(0,34fr);grid-template-rows:repeat(2,minmax(0,1fr))
+}
+.hero .triptych picture:first-child {grid-area:1/1/3/2}
+.hero .study-caption h2 {font-size:clamp(2.9rem,4.8vw,5.9rem)}
+.hero .study-caption h2 .arrow {font-size:.54em}
+.hero .study-caption p {font-size:clamp(1.12rem,.77rem + .8vw,1.75rem);margin-top:.43em}
+}
+@container canvas (max-width:47.999rem) {
+.studies {grid-template-columns:minmax(0,1fr)}
+.triptych {aspect-ratio:1.16;--seam:4px}
+.study-caption h2 {font-size:clamp(1.7rem,7.6cqw,3.3rem)}
+.collection-bar {padding-block:.5rem 1rem}
+.collection-bar .pagination ul {gap:.1rem}
+.collection-bar .pagination a {min-inline-size:2.22rem}
+}
+@container canvas (max-width:23.99rem) {
+.collection-bar {padding-top:1rem}
+.collection-bar .pagination {width:100%}
+.collection-bar .pagination ul {justify-content:start;column-gap:.6rem}
+}
+.study {background:var(--falloff) top center/100% min(65rem,100vh) no-repeat}
+.model {padding-block:clamp(2rem,4vw,5rem) 0}
+.model-title > p:first-child {color:var(--muted);font-size:var(--caption);letter-spacing:.015em;font-weight:555}
+.model-title h1 {
+margin-block:.21em .24em;margin-inline-start:-.04em;
+font-size:clamp(3.2rem,6.6vw,8.25rem);line-height:1;letter-spacing:-.055em;
+}
+.model-scale {font-size:clamp(1.05rem,.84rem + .65vw,1.675rem);color:var(--muted);text-wrap:pretty}
+.model-scale strong {color:#b4edff}
+.model .opening {display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(2.4rem,3.8vw,4.2rem)}
+.model :is(.opening,.study-details) figure {min-inline-size:0}
+.model figcaption {display:flex;align-items:baseline;gap:.88em;margin-top:.7em}
+.model figcaption [aria-hidden] {font-size:.87em;color:var(--key);font-variant-numeric:tabular-nums}
+.open-frame {position:relative;display:block}
+.open-frame .view-symbol {
+position:absolute;display:grid;place-items:center;bottom:1rem;right:1rem;min-height:44px;min-width:44px;
+color:#fff;background:#040409be;border:1px solid #ffffff68;border-radius:50%;font-size:1.04rem
+}
+.intent {padding-block:var(--space);align-items:start}
+.intent h2 {max-inline-size:18ch;text-wrap:balance}
+.intent .body-copy {max-width:60ch}
+.study-details {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2.4vw,3rem);align-items:start}
+.study-details img {height:auto}
+.study-details.upright {align-items:center}
+.model .end-credit {gap:2.5rem;flex-wrap:wrap}
+.model .end-credit .action {font-size:var(--action);flex:0 1 auto}
+.model .notes {margin-block-start:.35em}
+.notes-copy a {display:flex;align-items:center;min-height:2.75rem;text-decoration:underline;text-underline-offset:.2em;color:var(--key)}
+.notes-copy p + a,.notes-copy a + p {margin-block-start:.65em}
+.continue {border-top:1px solid var(--rule);padding-block:clamp(2.6rem,6vw,6.8rem)}
+.continue a {display:block}
+.continue span {display:block;font-size:var(--caption);color:var(--muted)}
+.continue strong {display:flex;align-items:center;justify-content:space-between;gap:.8em;margin-top:.32em;font-size:clamp(1.9rem,4vw,5rem);letter-spacing:-.045em;line-height:1.1;font-weight:590;text-wrap:balance}
+.continue .arrow {font-size:.58em;margin-inline-end:.18em;color:var(--key)}
+.haiyantang .court-intro {padding-bottom:clamp(3rem,5vw,7.2rem)}
+.measurements {
+display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.4rem,3vw,4rem);
+margin-bottom:var(--space);border-block:1px solid var(--rule);padding-block:clamp(2rem,3.8vw,4.75rem)
+}
+.measurements p {color:var(--muted);font-size:var(--caption)}
+.measurements strong {display:block;color:var(--paper);font-weight:570;letter-spacing:-.045em;font-size:clamp(1.8rem,4vw,5rem);line-height:1.12;margin-bottom:.17em}
+@container canvas (min-width:48rem) {
+.model .opening.side {grid-template-columns:minmax(0,44fr) minmax(0,48fr);gap:8%;align-items:center}
+.side h1 {font-size:clamp(3.2rem,5.75vw,7.15rem)}
+.art-golden-mask-of-tutankhamun .side h1 {font-size:clamp(3rem,5.5vw,6.85rem)}
+.model .opening.side img {max-height:80svh;object-fit:contain}
+.study-details.upright {grid-template-columns:minmax(0,41fr) minmax(0,56fr);gap:3%}
+.study.art-golden-mask-of-tutankhamun .study-details.upright {grid-template-columns:minmax(0,58fr) minmax(0,39fr)}
+.study-details.wide {align-items:center}
+}
+@container canvas (max-width:47.999rem) {
+.model-title h1 {font-size:clamp(2.24rem,10cqw,5.25rem);line-height:1.01;margin-block:.38em .45em}
+.study-details {grid-template-columns:minmax(0,1fr);gap:clamp(2.4rem,7vw,5rem)}
+.model .opening {gap:2rem}
+.intent {gap:1.8rem;padding-block:clamp(4rem,10vw,6rem)}
+.intent h2 {font-size:clamp(1.8rem,7.95cqw,3rem)}
+.measurements {grid-template-columns:minmax(0,1fr);gap:1.16rem}
+.measurements p {display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.17em 1em}
+.measurements strong {font-size:clamp(1.8rem,7.4cqw,3rem)}
+.model .open-frame .view-symbol {font-size:.82rem;min-width:36px;min-height:36px;bottom:.6rem;right:.6rem}
+}
+@media (hover:hover) {
+.study-link:hover h2,.continue a:hover strong {color:var(--key)}
+.open-frame:hover .view-symbol {color:var(--key);background:#040409f2}
+}
+@media(prefers-reduced-motion:no-preference) {
+.study-link h2,.continue a strong,.open-frame .view-symbol {transition:color .25s ease}
+@media(hover:hover) { :is(.study-link,.continue a,.open-frame):hover .arrow {--travel:.18em} }
+}
+@media(forced-colors:active) {
+.open-frame .view-symbol {background:Canvas;color:LinkText}
+.study-link,.open-frame {border:1px solid LinkText}
+}
+@container canvas (min-width:22rem) and (max-width:37rem) {
+.masthead .brand-name {position:static;width:auto;height:auto;clip-path:none;overflow:visible}
+.masthead .brand img {width:2.1rem}
+.masthead .brand {font-size:1rem;gap:.32rem}
+.masthead nav ul {gap:.125rem clamp(.62rem,2.85cqw,1.3rem)}
+}
+@container canvas (min-width:22rem) and (max-width:24.2rem) {
+.masthead .brand-name {max-width:3.1em}
+}
+@container canvas (max-width:21.999rem) {
+.masthead nav ul {gap:.125rem .55rem}
+}
+.action:has(.out),footer nav a:has(.out) {padding-inline-end:.32em}
+.spread .triptych.one-view picture:first-child {grid-area:1/1/-1/-1}
+.program li { display: block; padding-block: 0 }
+.watch {
+display: grid;
+grid-template-columns: 3em minmax(0, 1fr) max-content;
+gap: .55em;
+align-items: center;
+min-block-size: inherit;
+padding-block: .88em;
+}
+.watch-title { text-wrap: pretty }
+.watch-length {
+display: inline-flex;
+align-items: center;
+justify-content: end;
+gap: .65em;
+font-variant-numeric: tabular-nums;
+}
+.watch .arrow { color: var(--key); width: .84em; height: .84em; margin-inline-end: .12em }
+.watch:focus-visible .watch-title { text-decoration: underline; text-underline-offset: .2em }
+@media (hover: hover) {
+.watch:hover .watch-title { color: var(--key); text-decoration: underline; text-underline-offset: .2em }
+}
+@container canvas (max-width: 24rem) {
+.watch { grid-template-columns: minmax(0, 1fr) max-content; gap: .28em .5em }
+.watch .number { grid-column: 1 / -1 }
+}
+@container canvas (max-width: 16rem) {
+.watch { grid-template-columns: minmax(0, 1fr) }
+.watch-length { justify-content: start; flex-wrap: wrap }
 }
